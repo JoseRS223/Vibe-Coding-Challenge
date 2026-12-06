@@ -1,0 +1,1499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Palette Studio - Color Generator</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   THEME VARIABLES
+========================= */
+
+:root {
+    --background: #faf9f6;
+    --surface: #ffffff;
+    --text: #252525;
+    --muted: #888888;
+    --border: #eae8e3;
+    --input-background: #faf9f6;
+    --accent: #e88d65;
+    --button-background: #252525;
+    --button-text: #ffffff;
+}
+
+body.dark-mode {
+    --background: #18191b;
+    --surface: #242629;
+    --text: #f1f1f1;
+    --muted: #a5a5a5;
+    --border: #393b3f;
+    --input-background: #303236;
+    --accent: #e88d65;
+    --button-background: #f1f1f1;
+    --button-text: #252525;
+}
+
+/* =========================
+   GENERAL STYLING
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background .25s, color .25s;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 7%;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.nav-label {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 19px;
+    transition: .2s;
+}
+
+.theme-toggle:hover {
+    transform: rotate(15deg);
+    border-color: var(--accent);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 40px;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 500px;
+    margin: auto;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.palette-container {
+    max-width: 1150px;
+    margin: 25px auto;
+    padding: 0 25px;
+}
+
+/* =========================
+   GENERATOR SETTINGS
+========================= */
+
+.settings {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 28px;
+}
+
+.settings h2 {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.setting-label {
+    font-size: 13px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 11px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.category-btn {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 13px 8px;
+    background: var(--input-background);
+    color: var(--text);
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.category-btn:hover {
+    border-color: var(--accent);
+}
+
+.category-btn.active {
+    background: var(--button-background);
+    color: var(--button-text);
+    border-color: var(--button-background);
+}
+
+.category-icon {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+/* COLOR COUNT */
+
+.count-section {
+    margin-top: 25px;
+}
+
+.count-options {
+    display: flex;
+    gap: 10px;
+}
+
+.count-btn {
+    width: 48px;
+    height: 43px;
+    border: 1px solid var(--border);
+    background: var(--input-background);
+    color: var(--text);
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.count-btn.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+.setting-description {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+/* =========================
+   PALETTE DISPLAY
+========================= */
+
+.palette-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.palette-info h2 {
+    font-size: 16px;
+}
+
+.palette-info span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.palette {
+    display: grid;
+    grid-template-columns: repeat(var(--color-count, 5), minmax(0, 1fr));
+    gap: 13px;
+}
+
+.color-card {
+    min-width: 0;
+}
+
+.color-box {
+    height: 260px;
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    transition: transform .2s;
+    overflow: hidden;
+}
+
+.color-box:hover {
+    transform: translateY(-4px);
+}
+
+.lock-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    border: none;
+    background: rgba(255,255,255,.85);
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.copy-hint {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0;
+    text-shadow: 0 1px 5px #555;
+    pointer-events: none;
+}
+
+.color-box:hover .copy-hint {
+    opacity: 1;
+}
+
+.color-details {
+    padding: 13px 2px;
+}
+
+.color-details strong {
+    display: block;
+    font-size: 14px;
+}
+
+.color-details span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* =========================
+   CUSTOM COLOR INPUTS
+========================= */
+
+.customizer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 25px;
+}
+
+.customizer h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.customizer p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: var(--muted);
+}
+
+.color-input {
+    width: 100%;
+    height: 45px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    background: var(--input-background);
+    padding: 3px;
+}
+
+.hex-input {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 7px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    text-transform: uppercase;
+    background: var(--input-background);
+    color: var(--text);
+}
+
+.hex-input:focus {
+    outline: 2px solid var(--accent);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.controls {
+    text-align: center;
+    padding: 30px 15px 65px;
+}
+
+.button-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.generate-btn,
+.download-btn {
+    border: none;
+    padding: 15px 25px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.generate-btn {
+    background: var(--button-background);
+    color: var(--button-text);
+}
+
+.download-btn {
+    background: var(--accent);
+    color: white;
+}
+
+.generate-btn:hover,
+.download-btn:hover {
+    transform: translateY(-2px);
+    opacity: .9;
+}
+
+.keyboard-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 17px;
+}
+
+kbd {
+    background: var(--input-background);
+    border: 1px solid var(--border);
+    padding: 3px 7px;
+    border-radius: 4px;
+    color: var(--muted);
+}
+
+/* =========================
+   NOTIFICATIONS
+========================= */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text);
+    color: var(--background);
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+    z-index: 10;
+    text-align: center;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media(max-width: 700px) {
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .palette {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .color-box {
+        height: 180px;
+    }
+
+    .input-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .input-group:last-child {
+        grid-column: span 2;
+    }
+
+    .hero {
+        padding-top: 50px;
+    }
+
+    nav {
+        padding: 20px;
+    }
+
+    .nav-label {
+        display: none;
+    }
+
+    .nav-right {
+        gap: 8px;
+    }
+}
+
+@media(max-width: 400px) {
+
+    .palette {
+        gap: 9px;
+    }
+
+    .color-box {
+        height: 150px;
+    }
+
+    .input-grid {
+        gap: 10px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="logo">
+        palette<span>.</span>studio
+    </div>
+
+    <div class="nav-right">
+
+        <div class="nav-label">
+            A little inspiration for your next design.
+        </div>
+
+        <button
+            class="theme-toggle"
+            id="themeToggle"
+            onclick="toggleTheme()"
+            aria-label="Switch to dark mode"
+            title="Toggle dark mode"
+        >
+            🌙
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="eyebrow">
+        Find your perfect colors
+    </div>
+
+    <h1>
+        Color your next<br>great idea.
+    </h1>
+
+    <p>
+        Discover beautiful color combinations for your next
+        creative project. Choose a style, customize your colors
+        and find inspiration.
+    </p>
+
+</section>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="palette-container">
+
+
+    <!-- GENERATOR SETTINGS -->
+
+    <section class="settings">
+
+        <h2>Customize your palette</h2>
+
+        <label class="setting-label">
+            Choose a color style
+        </label>
+
+        <div class="category-grid" id="categoryGrid">
+
+            <button class="category-btn active" data-category="Random">
+                <span class="category-icon">🎨</span>
+                Random
+            </button>
+
+            <button class="category-btn" data-category="Minimalist">
+                <span class="category-icon">🤍</span>
+                Minimalist
+            </button>
+
+            <button class="category-btn" data-category="Pastel">
+                <span class="category-icon">🌸</span>
+                Pastel
+            </button>
+
+            <button class="category-btn" data-category="Vintage">
+                <span class="category-icon">📷</span>
+                Vintage
+            </button>
+
+            <button class="category-btn" data-category="Modern">
+                <span class="category-icon">✨</span>
+                Modern
+            </button>
+
+            <button class="category-btn" data-category="Earthy">
+                <span class="category-icon">🌿</span>
+                Earthy
+            </button>
+
+            <button class="category-btn" data-category="Dark">
+                <span class="category-icon">🌙</span>
+                Dark & Moody
+            </button>
+
+            <button class="category-btn" data-category="Vibrant">
+                <span class="category-icon">🌈</span>
+                Vibrant
+            </button>
+
+        </div>
+
+
+        <!-- COLOR COUNT -->
+
+        <div class="count-section">
+
+            <label class="setting-label">
+                Number of colors
+            </label>
+
+            <div class="count-options">
+
+                <button class="count-btn" data-count="1">1</button>
+                <button class="count-btn" data-count="2">2</button>
+                <button class="count-btn" data-count="3">3</button>
+                <button class="count-btn" data-count="4">4</button>
+                <button class="count-btn active" data-count="5">5</button>
+
+            </div>
+
+            <p class="setting-description">
+                Choose between 1 and 5 colors for your palette.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PALETTE DISPLAY -->
+
+    <div class="palette-info">
+
+        <h2>Your color palette</h2>
+
+        <span id="paletteCount">5 colors</span>
+
+    </div>
+
+    <div class="palette" id="palette"></div>
+
+
+    <!-- CUSTOM COLOR INPUTS -->
+
+    <section class="customizer">
+
+        <h3>Customize your colors</h3>
+
+        <p>
+            Choose colors visually or enter your own HEX codes.
+            Lock colors to keep them when generating.
+        </p>
+
+        <div class="input-grid" id="inputGrid"></div>
+
+    </section>
+
+</main>
+
+
+<!-- ACTION BUTTONS -->
+
+<section class="controls">
+
+    <div class="button-row">
+
+        <button
+            class="generate-btn"
+            onclick="generatePalette()"
+        >
+            ↻ Generate new palette
+        </button>
+
+        <button
+            class="download-btn"
+            onclick="downloadPalette()"
+        >
+            ↓ Download palette
+        </button>
+
+    </div>
+
+    <p class="keyboard-hint">
+        Press <kbd>Space</kbd> to generate new colors.
+        Click a color to copy its HEX code.
+    </p>
+
+</section>
+
+
+<!-- NOTIFICATION -->
+
+<div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+></div>
+
+
+<!-- FOOTER -->
+
+<footer>
+    Made for creative minds. © 2026 Palette Studio
+</footer>
+
+
+<script>
+
+/* =========================
+   COLOR CATEGORY COLLECTIONS
+========================= */
+
+const palettes = {
+
+    Minimalist: [
+        "#F2EDE4",
+        "#D8D0C3",
+        "#B6AA99",
+        "#81786D",
+        "#35332F",
+        "#E7DFD2",
+        "#C5BBAE"
+    ],
+
+    Pastel: [
+        "#FFC6D0",
+        "#CDB4DB",
+        "#BDE0FE",
+        "#A2D2FF",
+        "#CAFFBF",
+        "#FDFFB6",
+        "#FFD6A5"
+    ],
+
+    Vintage: [
+        "#A44A3F",
+        "#CB997E",
+        "#DDBEA9",
+        "#6B705C",
+        "#A5A58D",
+        "#B7B7A4",
+        "#8A5A44"
+    ],
+
+    Modern: [
+        "#264653",
+        "#E76F51",
+        "#F4A261",
+        "#E9C46A",
+        "#2A9D8F",
+        "#1D3557",
+        "#F1FAEE"
+    ],
+
+    Earthy: [
+        "#606C38",
+        "#283618",
+        "#DDA15E",
+        "#BC6C25",
+        "#A3B18A",
+        "#DAD7CD",
+        "#7F5539"
+    ],
+
+    Dark: [
+        "#171717",
+        "#252422",
+        "#403D39",
+        "#6B2737",
+        "#283D3B",
+        "#3D405B",
+        "#5B2333"
+    ],
+
+    Vibrant: [
+        "#FF006E",
+        "#FB5607",
+        "#FFBE0B",
+        "#3A86FF",
+        "#8338EC",
+        "#06D6A0",
+        "#EF476F"
+    ]
+
+};
+
+
+/* =========================
+   APPLICATION STATE
+========================= */
+
+let selectedCategory = "Random";
+
+let colorCount = 5;
+
+let colors = [
+    { hex: "#F4A261", locked: false },
+    { hex: "#E76F51", locked: false },
+    { hex: "#264653", locked: false },
+    { hex: "#2A9D8F", locked: false },
+    { hex: "#E9C46A", locked: false }
+];
+
+
+/* =========================
+   DARK MODE
+========================= */
+
+function applyTheme(theme) {
+
+    const isDark = theme === "dark";
+
+    document.body.classList.toggle("dark-mode", isDark);
+
+    const button = document.getElementById("themeToggle");
+
+    button.textContent = isDark ? "☀️" : "🌙";
+
+    button.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+
+    localStorage.setItem("paletteTheme", theme);
+
+}
+
+
+function toggleTheme() {
+
+    const isDark =
+        document.body.classList.contains("dark-mode");
+
+    applyTheme(isDark ? "light" : "dark");
+
+}
+
+
+/* LOAD SAVED THEME */
+
+const savedTheme = localStorage.getItem("paletteTheme") || "light";
+
+applyTheme(savedTheme);
+
+
+/* =========================
+   RANDOM COLOR
+========================= */
+
+function randomColor() {
+
+    return "#" + Math.floor(Math.random() * 16777216)
+        .toString(16)
+        .padStart(6, "0")
+        .toUpperCase();
+
+}
+
+
+/* =========================
+   NOTIFICATIONS
+========================= */
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer = setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 1800);
+
+}
+
+
+/* =========================
+   SELECT CATEGORY
+========================= */
+
+document.querySelectorAll(".category-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        selectedCategory = button.dataset.category;
+
+        document.querySelectorAll(".category-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        generatePalette();
+
+    });
+
+});
+
+
+/* =========================
+   SELECT NUMBER OF COLORS
+========================= */
+
+document.querySelectorAll(".count-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        colorCount = Number(button.dataset.count);
+
+        document.querySelectorAll(".count-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        // Preserve existing colors when possible.
+
+        while (colors.length < colorCount) {
+
+            colors.push({
+                hex: randomColor(),
+                locked: false
+            });
+
+        }
+
+        colors = colors.slice(0, colorCount);
+
+        generatePalette();
+
+    });
+
+});
+
+
+/* =========================
+   CATEGORY COLOR GENERATOR
+========================= */
+
+function getCategoryColor() {
+
+    if (selectedCategory === "Random") {
+
+        return randomColor();
+
+    }
+
+    const collection = palettes[selectedCategory];
+
+    return collection[
+        Math.floor(Math.random() * collection.length)
+    ];
+
+}
+
+
+/* =========================
+   GENERATE PALETTE
+========================= */
+
+function generatePalette() {
+
+    while (colors.length < colorCount) {
+
+        colors.push({
+            hex: randomColor(),
+            locked: false
+        });
+
+    }
+
+    colors = colors.slice(0, colorCount);
+
+    colors = colors.map(color => {
+
+        if (color.locked) {
+
+            return color;
+
+        }
+
+        return {
+            hex: getCategoryColor(),
+            locked: false
+        };
+
+    });
+
+    renderPalette();
+
+}
+
+
+/* =========================
+   RENDER PALETTE
+========================= */
+
+function renderPalette() {
+
+    const palette = document.getElementById("palette");
+
+    const inputGrid = document.getElementById("inputGrid");
+
+    palette.innerHTML = "";
+
+    inputGrid.innerHTML = "";
+
+    palette.style.setProperty("--color-count", colorCount);
+
+    document.getElementById("paletteCount").textContent =
+        colorCount + (colorCount === 1 ? " color" : " colors");
+
+
+    colors.forEach((color, index) => {
+
+        /* COLOR CARD */
+
+        const card = document.createElement("div");
+
+        card.className = "color-card";
+
+        const colorBox = document.createElement("div");
+
+        colorBox.className = "color-box";
+
+        colorBox.style.backgroundColor = color.hex;
+
+
+        /* LOCK BUTTON */
+
+        const lockButton = document.createElement("button");
+
+        lockButton.className = "lock-btn";
+
+        lockButton.textContent = color.locked ? "🔒" : "🔓";
+
+        lockButton.setAttribute(
+            "aria-label",
+            color.locked ? "Unlock color" : "Lock color"
+        );
+
+        lockButton.addEventListener("click", (event) => {
+
+            event.stopPropagation();
+
+            toggleLock(index);
+
+        });
+
+
+        /* COPY HINT */
+
+        const hint = document.createElement("div");
+
+        hint.className = "copy-hint";
+
+        hint.textContent = "CLICK TO COPY";
+
+
+        colorBox.append(lockButton, hint);
+
+        colorBox.addEventListener("click", () => {
+
+            copyColor(colors[index].hex);
+
+        });
+
+
+        /* COLOR DETAILS */
+
+        const details = document.createElement("div");
+
+        details.className = "color-details";
+
+        const hexLabel = document.createElement("strong");
+
+        hexLabel.textContent = color.hex;
+
+        const status = document.createElement("span");
+
+        status.textContent = color.locked ? "LOCKED" : "UNLOCKED";
+
+        details.append(hexLabel, status);
+
+        card.append(colorBox, details);
+
+        palette.appendChild(card);
+
+
+        /* CUSTOM COLOR INPUTS */
+
+        const group = document.createElement("div");
+
+        group.className = "input-group";
+
+        const label = document.createElement("label");
+
+        label.textContent = "Color " + (index + 1);
+
+        label.htmlFor = "picker-" + index;
+
+
+        /* VISUAL PICKER */
+
+        const picker = document.createElement("input");
+
+        picker.type = "color";
+
+        picker.className = "color-input";
+
+        picker.id = "picker-" + index;
+
+        picker.value = color.hex;
+
+
+        /* HEX INPUT */
+
+        const hexInput = document.createElement("input");
+
+        hexInput.type = "text";
+
+        hexInput.className = "hex-input";
+
+        hexInput.value = color.hex;
+
+        hexInput.maxLength = 7;
+
+        hexInput.setAttribute(
+            "aria-label",
+            "HEX code for color " + (index + 1)
+        );
+
+
+        /* UPDATE COLOR USING PICKER */
+
+        picker.addEventListener("input", () => {
+
+            colors[index].hex = picker.value.toUpperCase();
+
+            hexInput.value = colors[index].hex;
+
+            hexLabel.textContent = colors[index].hex;
+
+            colorBox.style.backgroundColor = colors[index].hex;
+
+        });
+
+
+        /* UPDATE COLOR USING HEX */
+
+        hexInput.addEventListener("change", () => {
+
+            const value = hexInput.value.trim().toUpperCase();
+
+            if (!/^#[0-9A-F]{6}$/.test(value)) {
+
+                hexInput.value = colors[index].hex;
+
+                showToast("Please enter a valid HEX code.");
+
+                return;
+
+            }
+
+            colors[index].hex = value;
+
+            renderPalette();
+
+        });
+
+
+        group.append(label, picker, hexInput);
+
+        inputGrid.appendChild(group);
+
+    });
+
+}
+
+
+/* =========================
+   LOCK AND UNLOCK COLORS
+========================= */
+
+function toggleLock(index) {
+
+    colors[index].locked = !colors[index].locked;
+
+    renderPalette();
+
+    showToast(
+        colors[index].locked
+            ? "Color locked!"
+            : "Color unlocked!"
+    );
+
+}
+
+
+/* =========================
+   COPY HEX CODE
+========================= */
+
+async function copyColor(hex) {
+
+    try {
+
+        await navigator.clipboard.writeText(hex);
+
+        showToast(hex + " copied to clipboard!");
+
+    } catch (error) {
+
+        const textArea = document.createElement("textarea");
+
+        textArea.value = hex;
+
+        textArea.style.position = "fixed";
+
+        textArea.style.opacity = "0";
+
+        document.body.appendChild(textArea);
+
+        textArea.select();
+
+        try {
+
+            document.execCommand("copy");
+
+            showToast(hex + " copied to clipboard!");
+
+        } catch (copyError) {
+
+            showToast("Copy unavailable. HEX: " + hex);
+
+        }
+
+        textArea.remove();
+
+    }
+
+}
+
+
+/* =========================
+   DOWNLOAD PALETTE AS PNG
+========================= */
+
+function downloadPalette() {
+
+    const canvas = document.createElement("canvas");
+
+    const swatchWidth = 258;
+
+    const swatchHeight = 390;
+
+    const gap = 15;
+
+    const margin = 65;
+
+    canvas.width =
+        margin * 2 +
+        colorCount * swatchWidth +
+        (colorCount - 1) * gap;
+
+    canvas.height = 750;
+
+    const ctx = canvas.getContext("2d");
+
+
+    /* BACKGROUND */
+
+    ctx.fillStyle = "#FAF9F6";
+
+    ctx.fillRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    /* TITLE */
+
+    ctx.fillStyle = "#252525";
+
+    ctx.font = "bold 48px Arial";
+
+    ctx.fillText(
+        "Palette Studio",
+        margin,
+        90
+    );
+
+    ctx.fillStyle = "#888888";
+
+    ctx.font = "22px Arial";
+
+    ctx.fillText(
+        selectedCategory + " Color Palette",
+        margin,
+        135
+    );
+
+
+    /* COLOR SWATCHES */
+
+    colors.forEach((color, index) => {
+
+        const x = margin + index * (swatchWidth + gap);
+
+        const y = 190;
+
+        ctx.fillStyle = color.hex;
+
+        ctx.beginPath();
+
+        ctx.roundRect(
+            x,
+            y,
+            swatchWidth,
+            swatchHeight,
+            15
+        );
+
+        ctx.fill();
+
+
+        /* HEX CODE */
+
+        ctx.fillStyle = "#252525";
+
+        ctx.font = "bold 23px Arial";
+
+        ctx.fillText(
+            color.hex,
+            x,
+            y + swatchHeight + 45
+        );
+
+
+        /* COLOR NUMBER */
+
+        ctx.fillStyle = "#888888";
+
+        ctx.font = "16px Arial";
+
+        ctx.fillText(
+            "COLOR " + (index + 1),
+            x,
+            y + swatchHeight + 80
+        );
+
+    });
+
+
+    /* FOOTER */
+
+    ctx.fillStyle = "#999999";
+
+    ctx.font = "16px Arial";
+
+    ctx.fillText(
+        "Made with Palette Studio",
+        margin,
+        700
+    );
+
+
+    /* DOWNLOAD FILE */
+
+    const link = document.createElement("a");
+
+    link.download =
+        "palette-studio-" +
+        selectedCategory.toLowerCase().replace(/\s+/g, "-") +
+        ".png";
+
+    link.href = canvas.toDataURL("image/png");
+
+    link.click();
+
+    showToast("Your palette has been downloaded!");
+
+}
+
+
+/* =========================
+   SPACEBAR SHORTCUT
+========================= */
+
+document.addEventListener("keydown", function(event) {
+
+    if (
+        event.code === "Space" &&
+        !["INPUT", "TEXTAREA", "BUTTON"].includes(
+            document.activeElement.tagName
+        )
+    ) {
+
+        event.preventDefault();
+
+        generatePalette();
+
+    }
+
+});
+
+
+/* =========================
+   INITIALIZE WEBSITE
+========================= */
+
+renderPalette();
+
+</script>
+
+</body>
+</html>
